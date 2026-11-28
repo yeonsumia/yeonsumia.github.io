@@ -639,6 +639,17 @@ details summary {
   flex-shrink: 0;
 }
 
+.award-item .date-badge {
+  box-sizing: border-box;
+  width: 5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.award-item .date-range {
+  line-height: 1.15;
+}
+
 [data-theme="dark"] .date-badge {
   background: #63b3ed;
   color: #1a202c;
