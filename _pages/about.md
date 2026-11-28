@@ -9,7 +9,7 @@ redirect_from:
 
 I explore the world through the lens of reinforcement learning.  
 I enjoy finding problems to solve.  
-My research goal is to build a foundation action model that can learn from interactions.  
+My research goal is to build foundation action models that learn from interactions.  
 
 <p><em>I’m applying for Ph.D. programs in <span style="color: #e74c3c;"><strong>Fall 2027</strong></span>.</em></p>
 
