@@ -647,6 +647,8 @@ details summary {
   .award-item .date-badge {
     box-sizing: border-box;
     width: 3.5rem;
+    padding-left: 0.1rem;
+    padding-right: 0.1rem;
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
