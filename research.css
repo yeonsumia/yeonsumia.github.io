@@ -639,15 +639,25 @@ details summary {
   flex-shrink: 0;
 }
 
-.award-item .date-badge {
-  box-sizing: border-box;
-  width: 5rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+.award-item .date-range br {
+  display: none;
 }
 
-.award-item .date-range {
-  line-height: 1.15;
+@media (max-width: 600px) {
+  .award-item .date-badge {
+    box-sizing: border-box;
+    width: 5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .award-item .date-range {
+    line-height: 1.15;
+  }
+
+  .award-item .date-range br {
+    display: block;
+  }
 }
 
 [data-theme="dark"] .date-badge {
