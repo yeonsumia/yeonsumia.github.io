@@ -666,9 +666,46 @@ details summary {
 .news-text a:hover {
   color: #0d47a0;
 }
+.author__profile {
+  text-align: center;
+}
+
+.author__profile .author__avatar,
+.author__profile .author__content,
+.author__profile .author__urls-wrapper {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+
+.author__profile .author__avatar img {
+  width: 175px;
+  max-width: 100%;
+}
+
+.sidebar .author__profile .author__name {
+  margin: 10px 0 4px;
+}
+
+.author__profile .author__urls {
+  display: block;
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.author__profile .author__urls::before,
+.author__profile .author__urls::after {
+  display: none;
+}
+
 .author__urls .author__social-row {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 2px;
 }
 
