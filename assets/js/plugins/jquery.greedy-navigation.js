@@ -59,7 +59,7 @@ function updateNav() {
   $btn.attr("count", breaks.length);
 
   // update masthead height and the body/sidebar top padding
-  var mastheadHeight = $('.masthead').height();
+  var mastheadHeight = $('.masthead').height() || 0;
   $('body').css('padding-top', mastheadHeight + 'px');
   if ($(".author__urls-wrapper button").is(":visible")) {
     $(".sidebar").css("padding-top", "");

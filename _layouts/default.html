@@ -11,10 +11,10 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if page.url == '/' %} class="homepage"{% endif %}>
 
     {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    {% unless page.url == '/' %}{% include masthead.html %}{% endunless %}
 
     {{ content }}
 

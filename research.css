@@ -672,6 +672,10 @@ details summary {
   text-align: center;
 }
 
+.homepage .sidebar {
+  padding-top: 0;
+}
+
 .author__profile .author__avatar,
 .author__profile .author__content,
 .author__profile .author__urls-wrapper {
