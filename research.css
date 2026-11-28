@@ -672,8 +672,30 @@ details summary {
   text-align: center;
 }
 
+.homepage #main {
+  max-width: 850px;
+}
+
 .homepage .sidebar {
-  padding-top: 0;
+  float: none;
+  position: static;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0 0 2rem;
+  padding: 0;
+  overflow: visible;
+}
+
+.homepage .author__profile {
+  margin: 0 auto;
+}
+
+.homepage .page {
+  float: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .author__profile .author__avatar,
