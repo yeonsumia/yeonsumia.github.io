@@ -666,3 +666,30 @@ details summary {
 .news-text a:hover {
   color: #0d47a0;
 }
+.author__urls .author__social-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.author__urls .author__social-row a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.author__urls .author__social-row a:hover,
+.author__urls .author__social-row a:focus-visible {
+  color: #3366cc;
+}
+
+[data-theme="dark"] .author__urls .author__social-row a:hover,
+[data-theme="dark"] .author__urls .author__social-row a:focus-visible {
+  color: #63b3ed;
+}
