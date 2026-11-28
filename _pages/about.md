@@ -13,8 +13,6 @@ My research goal is to build foundation action models that learn from interactio
 
 <p><em>I’m applying for Ph.D. programs in <span style="color: #e74c3c;"><strong>Fall 2027</strong></span>.</em></p>
 
-<p><a href="{{ '/files/cv.pdf' | relative_url }}">CV (PDF)</a> <small>· Updated November 29, 2026</small></p>
-
 ## News
 <div class="news-item"><span class="date-badge">2026.09</span> <span class="news-text">Released <strong><a href="https://yeonsumia.github.io/dcrl/">DCRL</a></strong>, a paper on goal-conditioned RL.</span></div>
 <div class="news-item"><span class="date-badge">2025.10</span> <span class="news-text">Honored to receive NeurIPS 2025 Scholar Award. See you in San Diego! 🌊</span></div>

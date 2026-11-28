@@ -30,6 +30,8 @@ author:
   employer         : # "Seoul National University"
   uri              : # URL
   email            : "gustjd25720@gmail.com" 
+  cv               : "/files/cv.pdf"
+  cv_updated       : "Nov 29, 2026"
 
   # Academic websites
   academia         : # URL
