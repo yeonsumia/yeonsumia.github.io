@@ -667,6 +667,8 @@ details summary {
   color: #0d47a0;
 }
 .author__profile {
+  width: 175px;
+  max-width: 100%;
   text-align: center;
 }
 
