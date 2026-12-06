@@ -421,6 +421,17 @@
   aspect-ratio: 1224 / 552;
 }
 
+.card-left.card-left--wide .card-thumbnail {
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 769px) {
+  .card-left.card-left--wide {
+    width: 350px;
+    flex-basis: 350px;
+  }
+}
+
 .card-left--top-spaced .card-thumbnail {
   margin-top: 0.75rem;
 }
