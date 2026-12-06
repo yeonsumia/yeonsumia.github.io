@@ -16,19 +16,19 @@ My research goal is to build foundation action models that learn from interactio
 ## News
 <div class="news-item"><span class="date-badge">2026.09</span> <span class="news-text">Released <strong><a href="https://yeonsumia.github.io/dcrl/">DCRL</a></strong>, a paper on goal-conditioned RL.</span></div>
 <div class="news-item"><span class="date-badge">2025.10</span> <span class="news-text">Honored to receive NeurIPS 2025 Scholar Award. See you in San Diego! 🌊</span></div>
-<div class="news-item"><span class="date-badge">2025.08</span> <span class="news-text">Released <strong><a href="https://tree-diffusion-planner.github.io">TDP</a></strong>, a paper on test-time diffusion planning.
+<div class="news-item"><span class="date-badge">2025.08</span> <span class="news-text">Released <strong><a href="https://tree-diffusion-planner.github.io">TDP</a></strong>, a paper on test-time diffusion planning.</span>
   <details>
     <summary>more info</summary>
     	I collaborated with Prof. Jaesik Park during my final semester at Seoul National University.
   </details>
-</span></div>
+</div>
 <div class="news-item"><span class="date-badge">2025.08</span> <span class="news-text">Honored to receive SNU CSE Outstanding Undergraduate Thesis Award.</span></div>
-<div class="news-item"><span class="date-badge">2025.06</span> <span class="news-text">Released <strong><a href="https://loki-codesign.github.io">LOKI</a></strong>, a paper on brain-body co-design.
+<div class="news-item"><span class="date-badge">2025.06</span> <span class="news-text">Released <strong><a href="https://loki-codesign.github.io">LOKI</a></strong>, a paper on brain-body co-design.</span>
   <details>
     <summary>more info</summary>
     I collaborated with Ainaz Eftekhar under the supervision of Prof. Ranjay Krishna and Prof. Ali Farhadi during my exchange at the University of Washington. Experiencing summer in Seattle made the time especially memorable.
   </details>
-</span></div>
+</div>
 
 
 {% assign my_publications = site.data.publications %}
