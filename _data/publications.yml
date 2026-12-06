@@ -1,4 +1,5 @@
 - title: Recursive Value Learning for Long-Horizon Offline Goal-Conditioned RL
+  selected: true
   authors: Hyeonseong Jeon, Youngwoon Lee
   venue: arXiv
   year: "2026"
@@ -13,7 +14,21 @@
   tags: [goal-conditioned RL, offline RL]
   description:
 
+- title: 'Why Far Looks Up: Probing Spatial Representation in Vision-Language Models'
+  authors: Cheolhong Min, Jaeyun Jung, Daeun Lee, Hyeonseong Jeon, Yu Su, Jonathan Tremblay, Chan Hee Song, Jaesik Park
+  venue: ECCV
+  year: "2026"
+  status: Spotlight
+  thumbnail: images/whyfarlooksup_teaser.png
+  hover_thumbnail: images/whyfarlooksup_teaser.png
+  links:
+    project: https://cheolhong0916.github.io/whyfarlooksup/
+    arxiv: https://arxiv.org/abs/2605.30161
+    code: https://github.com/cheolhong0916/contrastive-probing
+  tags: [vision-language models, spatial reasoning]
+
 - title: Tree-Guided Diffusion Planner
+  selected: true
   authors: Hyeonseong Jeon, Cheolhong Min, Jaesik Park
   venue: NeurIPS
   year: "2025"
@@ -30,6 +45,7 @@
   description: #"We introduce a training-free zero-shot planning framework that addresses limitations of standard gradient-based guidance in complex scenarios by building trajectory trees through two-phase denoising: diverse exploration via particle guidance followed by task-specific refinement via conditional denoising. This bi-level sampling approach systematically explores diverse trajectory regions while effectively utilizing gradient information across the expanded solution space, offering a robust solution to test-time planning challenges. Extensive evaluation on Maze2D gold-picking, robot arm block manipulation, and AntMaze multi-goal exploration demonstrates superior performance over state-of-the-art planning approaches across diverse guidance functions."
 
 - title: Convergent Functions, Divergent Forms
+  selected: true
   authors: "Hyeonseong Jeon*, Ainaz Eftekhar*, Aaron Walsman, Kuo-Hao Zeng, Ali Farhadi, Ranjay Krishna"
   venue: NeurIPS
   year: "2025"
