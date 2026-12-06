@@ -427,7 +427,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center;
+  object-position: center 75%;
   max-width: 100%;
   max-height: 100%;
 }
@@ -443,13 +443,13 @@
 
 .card-left .card-thumbnail img {
   object-fit: contain;
-  object-position: center;
+  object-position: center 75%;
 }
 
 /* Tags placed below the thumbnail on the left */
 .card-tags--left {
   padding: 0 0.25rem;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 /* Optional short description under links on the right */
