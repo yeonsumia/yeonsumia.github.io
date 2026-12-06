@@ -738,8 +738,8 @@ details summary {
 }
 
 .news-item > .date-badge {
-  /* Center the badge on the first line of the adjacent text. */
-  margin-top: 0.0625rem;
+  /* Align visually with the glyphs in the first line of text. */
+  margin-top: 0.14rem;
 }
 
 .news-item > details {
