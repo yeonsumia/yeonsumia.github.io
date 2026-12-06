@@ -1,9 +1,14 @@
 <div class="publications-container">
+  <div class="publications-heading">
+    <h2 id="publications">Publications</h2>
   {% if include.pubs and include.pubs.size > 0 %}
     <div class="publication-view-switch" role="group" aria-label="Publication view" hidden>
       <button type="button" class="publication-view-button active" data-view="selected" aria-pressed="true">Selected publications</button>
       <button type="button" class="publication-view-button" data-view="all" aria-pressed="false">Publications</button>
     </div>
+  {% endif %}
+  </div>
+  {% if include.pubs and include.pubs.size > 0 %}
     {% comment %}
     <div class="tag-filters">
       <h3>Filter by topic:</h3>
@@ -76,7 +81,7 @@
                   <span class="card-year">{{ pub.year }}</span>
                 {% endif %}
                 {% if pub.status %}
-                  <span class="card-year">{{ pub.status }}</span>
+                  <span class="card-year{% if pub.status == 'Spotlight' %} card-status--spotlight{% endif %}">{{ pub.status }}</span>
                 {% endif %}
               </p>
 

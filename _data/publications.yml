@@ -21,6 +21,7 @@
   status: Spotlight
   thumbnail: images/whyfarlooksup_teaser.png
   hover_thumbnail: images/whyfarlooksup_teaser.png
+  thumbnail_top_margin: true
   links:
     project: https://cheolhong0916.github.io/whyfarlooksup/
     arxiv: https://arxiv.org/abs/2605.30161

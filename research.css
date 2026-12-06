@@ -5,29 +5,47 @@
   max-width: 100%;
   width: 100%;
   margin: 0;
-  padding: 1rem 0;
+  padding: 0 0 1rem;
+}
+
+.publications-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 1.5em 0 1rem;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.page__content .publications-heading h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .publication-view-switch:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 0 0 1rem;
+  margin: 0;
 }
 
 .publication-view-button {
-  padding: 0.35rem 0.8rem;
-  border: 1px solid #3366cc;
-  border-radius: 1rem;
-  background: #fff;
-  color: #2857ad;
-  font-size: 0.8rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #004085;
+  border-radius: 10px;
+  background: transparent;
+  color: #004085;
+  font-size: 0.65rem;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .publication-view-button.active,
 .publication-view-button:hover {
-  background: #3366cc;
+  background: #004085;
   color: #fff;
 }
 
@@ -38,6 +56,10 @@
 
 .publication-card[hidden] {
   display: none;
+}
+
+.card-year.card-status--spotlight {
+  color: #e74c3c;
 }
   
   /* Tag Filter Section */

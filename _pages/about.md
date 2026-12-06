@@ -31,8 +31,6 @@ My research goal is to build foundation action models that learn from interactio
 </span></div>
 
 
-## Publications
-
 {% assign my_publications = site.data.publications %}
 {% include publications-grid.html pubs=my_publications %}
 
