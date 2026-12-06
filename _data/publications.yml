@@ -1,3 +1,10 @@
+- title: 'FoveaQ: A Critic That Looks Along Gripper Paths'
+  authors: Hyeonseong Jeon, Youngwoon Lee
+  venue: RSS
+  year: "2027"
+  status: Under review
+  thumbnail_video: images/foveaq_thumbnail.mp4
+
 - title: Recursive Value Learning for Long-Horizon Offline Goal-Conditioned RL
   selected: true
   authors: Hyeonseong Jeon, Youngwoon Lee
