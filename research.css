@@ -429,6 +429,10 @@
   margin-top: 0.75rem;
 }
 
+.card-left--wide.card-left--top-spaced .card-thumbnail {
+  margin-top: 1rem;
+}
+
 .card-thumbnail video.main-video {
   position: absolute;
   width: 100%;
