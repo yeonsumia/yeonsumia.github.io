@@ -735,6 +735,11 @@ details summary {
   margin-bottom: 0.75rem;
 }
 
+.news-item .date-badge {
+  position: relative;
+  top: -0.12rem;
+}
+
 .news-text {
   flex: 1;
   min-width: 0; /* Allows text to wrap properly */
