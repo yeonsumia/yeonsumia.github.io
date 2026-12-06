@@ -5,7 +5,8 @@
   thumbnail_video: images/foveaq_thumbnail.mp4
   thumbnail_video_version: "20261206-2"
   thumbnail_wide: true
-  tags: [robotic manipulation, offline RL, batch-online RL]
+  thumbnail_top_margin: true
+  tags: [offline RL, batch-online RL]
 
 - title: Recursive Value Learning for Long-Horizon Offline Goal-Conditioned RL
   selected: true
