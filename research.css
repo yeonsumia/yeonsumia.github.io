@@ -738,7 +738,7 @@ details summary {
 /* News item container - makes badge and text look like separate components */
 .news-item {
   display: flex;
-  align-items: flex-start;
+  align-items: baseline;
   gap: 0.75rem;
   margin-bottom: 0.75rem;
 }
