@@ -45,6 +45,8 @@
   year: "2025"
   status: 
   thumbnail_video: images/tdp_2025/tdp_pnwp_thumbnail.mp4
+  thumbnail_video_version: "20261212-large"
+  thumbnail_wide: true
   thumbnail_top_margin: true
   url: 
   links: 
