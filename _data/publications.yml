@@ -44,8 +44,8 @@
   venue: NeurIPS
   year: "2025"
   status: 
-  thumbnail: images/tdp_2025/tdp_github_main.png
-  hover_thumbnail: images/tdp_2025/tdp_github_main.png
+  thumbnail_video: images/tdp_2025/tdp_pnwp_thumbnail.mp4
+  thumbnail_top_margin: true
   url: 
   links: 
     project: https://tree-diffusion-planner.github.io
