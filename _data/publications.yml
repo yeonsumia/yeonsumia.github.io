@@ -63,8 +63,8 @@
   venue: NeurIPS
   year: "2025"
   status: 
-  thumbnail: images/loki_2025/overview_v2.png
-  hover_thumbnail: images/loki_2025/overview_v2.png
+  thumbnail_video: images/loki_2025/loki_thumbnail.mp4
+  thumbnail_wide: true
   thumbnail_top_margin: true
   url: https://loki-codesign.github.io
   links:
