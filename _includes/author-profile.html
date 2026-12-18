@@ -29,7 +29,7 @@
         {% if author.twitter %}<a href="https://twitter.com/{{ author.twitter }}" aria-label="X" title="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>{% endif %}
       </li>
       {% if author.cv %}
-        <li><a href="{{ author.cv | relative_url }}"><i class="fas fa-fw fa-file-pdf icon-pad-right" aria-hidden="true"></i>CV (Updated {{ author.cv_updated }})</a></li>
+        <li><a href="{{ author.cv | relative_url }}{% if author.cv_updated %}?v={{ author.cv_updated | date: '%Y%m%d' }}{% endif %}"><i class="fas fa-fw fa-file-pdf icon-pad-right" aria-hidden="true"></i>CV (Updated {{ author.cv_updated }})</a></li>
       {% endif %}
       {% if author.employer %}
         <li class="author__desktop"><i class="fas fa-fw fa-building-columns icon-pad-right" aria-hidden="true"></i>{{ author.employer }}</li>
