@@ -160,6 +160,14 @@ body {
     font-family: 'Google Sans', sans-serif;
 }
 
+.publication-conference {
+    margin-top: 1rem;
+    color: #246a35;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
 .publication-venue {
     color: #555;
     width: fit-content;

@@ -11,8 +11,8 @@
 - title: Recursive Value Learning for Long-Horizon Offline Goal-Conditioned RL
   selected: true
   authors: Hyeonseong Jeon, Youngwoon Lee
-  venue: arXiv
-  year: "2026"
+  venue: ICLR
+  year: "2027"
   status:
   thumbnail_video: images/dcrl_thumbnail.mp4
   thumbnail_top_margin: true
