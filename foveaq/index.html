@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="description"
+          content="FoveaQ is a robot critic that gathers local visual features along each candidate action's projected gripper path to rank action chunks for offline and batch-online RL.">
+    <meta name="keywords" content="FoveaQ, critic, value learning, robot learning, action chunks, visual foveation, offline RL, batch-online RL">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FoveaQ: A Critic That Looks Along Gripper Paths</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yeonsumia.github.io/foveaq/">
+    <meta property="og:title" content="FoveaQ: A Critic That Looks Along Gripper Paths">
+    <meta property="og:description" content="FoveaQ gathers visual features along each candidate's projected gripper path to rank action chunks.">
+    <meta property="og:image" content="https://yeonsumia.github.io/foveaq/static/images/results_summary.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FoveaQ: A Critic That Looks Along Gripper Paths">
+    <meta name="twitter:description" content="FoveaQ gathers visual features along each candidate's projected gripper path to rank action chunks.">
+    <meta name="twitter:image" content="https://yeonsumia.github.io/foveaq/static/images/results_summary.png">
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+    <link rel="stylesheet" href="./static/css/foveaq.css?v=15">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/portrait-favicon-v2.png">
+
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+    <script defer src="./static/js/index.js?v=1"></script>
+    <script defer src="./static/js/figures.js?v=22"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="mobile-project-nav" aria-label="Project links">
+    <a class="mobile-project-brand" href="#top" aria-label="FoveaQ home">
+        <span class="mobile-project-name">FoveaQ</span>
+    </a>
+    <div class="mobile-project-actions">
+        <a href="#" aria-disabled="true" class="mobile-project-button">
+            <span class="icon"><i class="fas fa-file-alt"></i></span>
+            <span>Paper</span>
+        </a>
+        <a href="#" aria-disabled="true" class="mobile-project-button">
+            <span class="icon"><i class="fab fa-github"></i></span>
+            <span>Code</span>
+        </a>
+    </div>
+</nav>
+
+<section class="hero hero-premium" id="top">
+    <div class="hero-body">
+        <div class="container is-max-desktop" style="max-width: 1200px;">
+            <div class="columns is-centered">
+                <div class="column has-text-centered">
+                    <h1 class="title is-3 publication-title">
+                        FoveaQ: A Critic That Looks Along Gripper Paths
+                    </h1>
+                    <div class="is-size-5 publication-authors">
+                        <span class="author-block">
+                            <span><a href="https://yeonsumia.github.io">Hyeonseong Jeon</a><sup>1</sup>, </span>
+                            <span><a href="https://youngwoon.github.io">Youngwoon Lee</a><sup>2</sup></span>
+                        </span>
+                    </div>
+                    <div class="is-size-6 publication-authors">
+                        <span class="author-block"><sup>1</sup>Yonsei University, </span>
+                        <span class="author-block"><sup>2</sup>Seoul National University</span>
+                    </div>
+                    <div class="is-size-6 publication-authors" style="margin-top: 0.5em; font-family: 'Courier New', Courier, monospace;">
+                        <span class="author-block"><a href="mailto:yeonsumia@snu.ac.kr" style="color: inherit;">yeonsumia@snu.ac.kr</a>, </span>
+                        <span class="author-block"><a href="mailto:youngwoon@snu.ac.kr" style="color: inherit;">youngwoon@snu.ac.kr</a></span>
+                    </div>
+                    <div class="publication-conference">Under review</div>
+                    <div class="column has-text-centered">
+                        <span class="publication-links hero-publication-links">
+                            <span class="link-block">
+                                <a href="#" aria-disabled="true" class="external-link button is-normal is-rounded is-dark">
+                                    <span class="icon"><i class="fas fa-file-alt"></i></span><span>Paper (soon)</span>
+                                </a>
+                            </span>
+                            <span class="link-block">
+                                <a href="#" aria-disabled="true" class="external-link button is-normal is-rounded is-dark">
+                                    <span class="icon"><i class="fab fa-github"></i></span><span>Code (soon)</span>
+                                </a>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<br>
+
+<section class="section sidebar-layout">
+    <aside class="menu fixed-sidebar is-hidden-touch">
+        <p class="menu-label" style="font-size: 1.2em; font-weight: bold; color: #004085;">Contents</p>
+        <ul class="menu-list" style="font-size: 1.1em;">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#method">Method</a></li>
+            <li><a href="#experiments">Experiments</a></li>
+            <li><a href="#remarks">Remarks</a></li>
+            <!-- <li><a href="#citation">Citation</a></li> -->
+        </ul>
+    </aside>
+
+    <div class="container is-max-desktop" style="max-width: 1200px;">
+
+        <!-- Overview -->
+        <div id="overview" class="content-section">
+            <h2 class="title is-3 section-title">Overview</h2>
+            <h2 class="subtitle overview-summary-box">
+                <strong>Problem.</strong> A pretrained base policy can propose several plausible action chunks, but a standard critic struggles to tell which one will succeed: it must infer which image regions correspond to each candidate from raw numerical action commands.
+                <br><br>
+                <strong>Idea.</strong> <span class="method-name">FoveaQ</span> uses robot kinematics and camera calibration to project each candidate's gripper path into every camera view, gathers local visual features along that path, and uses them to estimate the candidate's value.
+            </h2>
+
+            <div class="stat-row" aria-label="Key results">
+                <div class="stat-tile">
+                    <div class="stat-label">Offline RL</div>
+                    <div class="stat-sub">RoboTwin 2.0 &middot; 16 bimanual tasks</div>
+                    <div class="stat-values"><span class="from">24.4%</span><span class="arrow">&rarr;</span><span class="to">33.6%</span></div>
+                </div>
+                <div class="stat-tile">
+                    <div class="stat-label">Batch-online RL</div>
+                    <div class="stat-sub">ManiSkill &middot; 5 tasks &middot; 10 iterations</div>
+                    <div class="stat-values"><span class="from">36.6%</span><span class="arrow">&rarr;</span><span class="to">56.4%</span></div>
+                </div>
+                <div class="stat-tile">
+                    <div class="stat-label">Real robot</div>
+                    <div class="stat-sub">YAM &middot; 2 tasks &middot; 250 rollouts</div>
+                    <div class="stat-values"><span class="from">64.5%</span><span class="arrow">&rarr;</span><span class="to">82.0%</span></div>
+                </div>
+            </div>
+            <p class="has-text-centered" style="margin-top: -1.25rem; margin-bottom: 2rem; font-size: 0.9rem; color: #4b5563;">
+                Success rates: <span class="swatch plain"></span>plain critic &rarr; <span class="swatch foveaq"></span><span class="method-name">FoveaQ</span>
+            </p>
+
+            <div id="fq-story" class="fq-wide" aria-label="Interactive overview animation"></div>
+            <noscript>
+                <div class="figure-block"><video class="anim-figure anim-portrait" controls muted loop playsinline poster="./static/images/foveaq_overview_poster.jpg">
+                    <source src="./static/videos/foveaq_overview.webm" type="video/webm">
+                    <source src="./static/videos/foveaq_overview.mp4" type="video/mp4">
+                </video></div>
+            </noscript>
+        </div>
+        <hr>
+
+        <!-- Method -->
+        <div id="method" class="content-section">
+            <h2 class="title is-3 section-title">Method</h2>
+            <h2 class="subtitle">
+                <strong>Setup.</strong> At each decision step, a pretrained base policy proposes $N$ candidate action chunks from the current camera images and robot state. A critic scores every candidate, and the robot executes the first $E$ actions of the highest-scoring one before observing again and replanning (best-of-$N$ selection).
+            </h2>
+            <h2 class="subtitle">
+                <span class="method-name">FoveaQ</span> supplements the standard critic inputs (images, proprioception, and action) with <em>projection features</em> $p_i$: visual features gathered along candidate $i$'s expected gripper path.
+            </h2>
+
+            <div id="fq-explorer" class="fq-wide" aria-label="Interactive architecture diagram"></div>
+            <noscript>
+                <div class="figure-block"><video class="anim-figure anim-portrait" controls muted loop playsinline poster="./static/images/foveaq_architecture_poster.jpg">
+                    <source src="./static/videos/foveaq_architecture.webm" type="video/webm">
+                    <source src="./static/videos/foveaq_architecture.mp4" type="video/mp4">
+                </video></div>
+            </noscript>
+
+            <!-- Equations section (hidden for now)
+            <h4 class="title is-5 has-text-centered" style="margin-top: 2.5rem;">In equations</h4>
+            <div class="step-list">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                        <strong>Project actions into camera views.</strong> Let $\hat{\mathbf{q}}^{(i)}_h$ be the arm-joint target of candidate $i$ at timestep $h$. At six fixed timesteps $h$, forward kinematics $\operatorname{FK}_j$ gives the 3D robot-frame position of reference point $j$ (three per gripper, jointly encoding position and orientation). Each point is mapped into camera $m$ using its intrinsics $K_m$ and extrinsics $(R_m, \mathbf{t}_m)$, where $\operatorname{proj}([x,y,z]^\top)=[x/z,\,y/z]^\top$ is perspective division:
+                        \[ \mathbf{x}^{(i)}_{h,j} = \operatorname{FK}_j\big(\hat{\mathbf{q}}^{(i)}_h\big), \qquad \mathbf{u}^{(i)}_{m,h,j} = \operatorname{proj}\!\big(K_m (R_m\, \mathbf{x}^{(i)}_{h,j} + \mathbf{t}_m)\big). \]
+                        The pixel coordinates $\mathbf{u}^{(i)}_{m,h,j}$ trace candidate $i$'s gripper path in each image.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                        <strong>Foveate along the path.</strong> A CNN encoder $E^{(m)}_\theta$ maps each image once to a spatial feature grid $F_m = E^{(m)}_\theta(I^m)$. At every projected point, the grid is bilinearly interpolated from its four neighboring cells, and the resulting feature $\mathbf{f}$ is paired with a geometric descriptor $\mathbf{g}$ (normalized image coordinates $\tilde{\mathbf{u}}$, camera-frame depth $z$, and a validity flag $v$ that is 1 when the point is in front of the camera and inside the image):
+                        \[ \mathbf{f}^{(i)}_{m,h,j} = \operatorname{Sample}\big(F_m, \tilde{\mathbf{u}}^{(i)}_{m,h,j}\big), \qquad \mathbf{g}^{(i)}_{m,h,j} = \big[\tilde{\mathbf{u}}^{(i)}_{m,h,j},\, z^{(i)}_{m,h,j},\, v^{(i)}_{m,h,j}\big]. \]
+                        A learned network pools all pairs across views $m$, timesteps $h$, and points $j$ into a candidate-specific representation (the <em>projection features</em> in the figures above):
+                        \[ p_i = \operatorname{Aggregate}_\theta\Big(\big\{(\mathbf{f}^{(i)}_{m,h,j}, \mathbf{g}^{(i)}_{m,h,j})\big\}_{m,h,j}\Big). \]
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                        <strong>Score and select.</strong> A value head $h_\theta$ combines $p_i$ with the standard observation embedding $z_{\mathrm{obs}}(o)$ and action embedding $z_{\mathrm{act}}(\mathbf{a}^{(i)})$:
+                        \[ Q_\theta\big(o, \mathbf{a}^{(i)}\big) = h_\theta\big(z_{\mathrm{obs}}(o),\, z_{\mathrm{act}}(\mathbf{a}^{(i)}),\, p_i\big), \qquad i^\star = \arg\max_{i} Q_\theta\big(o, \mathbf{a}^{(i)}\big). \]
+                        The robot executes the first $E$ actions of $\mathbf{a}^{(i^\star)}$. The encoders, aggregator, and value head are trained jointly with a standard critic loss (IQL, SARSA, or Q-learning) from sparse task-success rewards.
+                    </div>
+                </div>
+            </div>
+            -->
+            <h2 class="subtitle">
+                Because each image is encoded once and reused for every candidate, foveation adds only <strong>1.56&nbsp;ms (0.59%)</strong> to full action-selection latency with a $\pi_{0.5}$ base policy on an L40S GPU.
+            </h2>
+        </div>
+        <hr>
+
+        <!-- Experiments -->
+        <div id="experiments" class="content-section">
+            <h2 class="title is-3 section-title">Experiments</h2>
+            <h2 class="subtitle">
+                We evaluate on 16 bimanual tasks in RoboTwin 2.0, five single-arm tasks in ManiSkill, and two real-world tasks (lid placement and bead pouring) on a bimanual YAM robot. We compare <span class="method-name">FoveaQ</span> against a <em>plain critic</em>. Both critics receive images, robot state, and the candidate action chunk. <span class="method-name">FoveaQ</span> also receives visual features sampled along the projected gripper path. Unless noted, selection uses $(N,E)=(6,50)$ on RoboTwin and the real robot and $(N,E)=(64,8)$ on ManiSkill. Simulation results use three critic-training seeds and 100 evaluation seeds per task; real-world results use two critic-training seeds per setting.
+            </h2>
+
+            <div class="figure-block">
+                <img src="./static/images/results_summary.png" alt="FoveaQ vs plain critic: offline RL on RoboTwin and batch-online RL on ManiSkill" style="max-width: 820px; width: 100%;">
+            </div>
+
+            <h3 class="title is-4 question"><span class="qtag">Q1</span>Does visual foveation improve action evaluation?</h3>
+            <h2 class="subtitle">
+                To isolate spatial alignment, <code>Random</code> keeps the same architecture but samples features at random image locations. <code>First-only</code> and <code>Last-only</code> sample only the first or last of the six path timesteps. <span class="method-name">FoveaQ</span> samples the full path.
+            </h2>
+            <div class="table-wrap">
+                <table class="result-table">
+                    <thead>
+                        <tr><th>Critic</th><th>IQL</th><th>SARSA</th><th>Q-learning</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>&ndash;</td><td>23.3</td><td>23.3</td><td>23.3</td></tr>
+                        <tr><td>Plain</td><td>24.4</td><td>24.9</td><td>24.9</td></tr>
+                        <tr><td><code>Random</code></td><td>24.5</td><td>25.5</td><td>23.0</td></tr>
+                        <tr><td><code>First-only</code></td><td>25.2</td><td>27.3</td><td>25.0</td></tr>
+                        <tr><td><code>Last-only</code></td><td class="best">36.1</td><td class="best">34.1</td><td>25.3</td></tr>
+                        <tr class="row-ours"><td>FoveaQ (full path)</td><td>33.4</td><td class="best">34.1</td><td class="best">34.9</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">Success rate (%), averaged over 8 RoboTwin 2.0 tasks. &ndash; denotes the base policy without a critic.</p>
+            <div class="callout">
+                <code>Random</code> lookups perform similarly to the plain critic. Full-path lookups improve success over the plain critic under all three objectives. <code>Last-only</code> leads under IQL and ties the full path under SARSA, while the full path leads under Q-learning.
+            </div>
+
+            <h3 class="title is-4 question"><span class="qtag">Q2</span>Does FoveaQ improve offline RL?</h3>
+            <h2 class="subtitle">
+                On RoboTwin, we use task-finetuned $\pi_{0.5}$ policies under &ldquo;Hard&rdquo; domain randomization. On ManiSkill, we use flow-matching policies. We freeze the base policies, train critics on demonstrations and policy-generated rollouts, and use the critics to rank the candidate action chunks. We compare three critic action representations: joint commands (<code>Raw</code>), absolute gripper poses (<code>FK</code>), and relative gripper poses (<code>EEF</code>).
+            </h2>
+            <div class="table-wrap">
+                <table class="result-table">
+                    <thead>
+                        <tr><th>Benchmark</th><th class="critic">Critic</th><th>Raw</th><th>FK</th><th>EEF</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="group-start"><td rowspan="2">RoboTwin 2.0 <small>(16 tasks)</small></td><td class="critic">Plain</td><td>24.4</td><td>27.4</td><td>26.6</td></tr>
+                        <tr class="row-ours"><td class="critic">FoveaQ</td><td>33.6<span class="gain">+9.3</span></td><td>34.8<span class="gain">+7.4</span></td><td>33.9<span class="gain">+7.3</span></td></tr>
+                        <tr class="group-start"><td rowspan="2">ManiSkill <small>(5 tasks)</small></td><td class="critic">Plain</td><td>17.4</td><td>12.0</td><td>12.5</td></tr>
+                        <tr class="row-ours"><td class="critic">FoveaQ</td><td>29.7<span class="gain">+12.3</span></td><td>30.3<span class="gain">+18.3</span></td><td>28.4<span class="gain">+15.9</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">Success rate (%) with Q-learning. Base-policy success: 23.7% (RoboTwin 2.0), 20.0% (ManiSkill).</p>
+
+            <h4 class="title is-5 has-text-centered" style="margin-top: 2.5rem;">Real-world tasks on a bimanual YAM robot</h4>
+            <h2 class="subtitle">
+                We compare the two critics on two real-world tasks using our bimanual YAM setup, with one top camera and two wrist cameras. $\pi_{0.5}$ is fine-tuned on teleoperated demonstrations and then kept frozen. Plain critics and <span class="method-name">FoveaQ</span> are trained offline on the same 250 or 500 policy rollouts, each labeled only with a sparse success reward; no demonstrations are used for critic training.
+            </h2>
+
+            <h5 class="title is-6 rw-task-title">Task 1 &middot; Lid placement</h5>
+            <div class="figure-block">
+                <div class="ms-plot ms-real" id="rw-lid">
+                    <img src="./static/images/yam_lid_placement_cropped.png" alt="YAM lid placement setup and success rates">
+                    <button type="button" class="ms-hot" data-src="./static/videos/real/lid_placement.mp4" data-poster="./static/videos/real/lid_placement.jpg" data-caption="<strong>Lid placement</strong> &middot; top, left-wrist, and right-wrist views" style="left:0.4%;top:4.5%;width:46.3%;height:68.2%" aria-label="Play lid placement rollout video"></button>
+                    <div class="ms-pop ms-pop-wide" aria-live="polite">
+                        <video muted loop playsinline preload="none"></video>
+                        <div class="ms-pop-cap"></div>
+                    </div>
+                </div>
+                <p class="ms-hint"><svg class="fq-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3l14 7.5-6 1.6 3.6 6.4-2.6 1.5-3.6-6.4L6 18z"/></svg> Hover over (or tap) the setup photo to watch the task.</p>
+                <p class="figure-caption">
+                    $\pi_{0.5}$ fine-tuned on 100 teleoperated demonstrations (50 per arm); critics trained with IQL; 50 trials per seed. <span class="method-name">FoveaQ</span> reaches <strong>82%</strong> and <strong>88%</strong> success with 250 and 500 rollouts, versus 61% and 74% for plain critics (base policy: 50%).
+                </p>
+            </div>
+
+            <h5 class="title is-6 rw-task-title">Task 2 &middot; Bead pouring</h5>
+            <div class="figure-block">
+                <div class="ms-plot ms-real" id="rw-beads">
+                    <img src="./static/images/yam_pour_beads_cropped.png" alt="YAM bead pouring setup and bead scores">
+                    <button type="button" class="ms-hot" data-src="./static/videos/real/pour_beads.mp4" data-poster="./static/videos/real/pour_beads.jpg" data-caption="<strong>Bead pouring</strong> &middot; top, left-wrist, and right-wrist views" style="left:3.7%;top:3.6%;width:43.9%;height:66.7%" aria-label="Play bead pouring rollout video"></button>
+                    <div class="ms-pop ms-pop-wide" aria-live="polite">
+                        <video muted loop playsinline preload="none"></video>
+                        <div class="ms-pop-cap"></div>
+                    </div>
+                </div>
+                <p class="ms-hint"><svg class="fq-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3l14 7.5-6 1.6 3.6 6.4-2.6 1.5-3.6-6.4L6 18z"/></svg> Hover over (or tap) the setup photo to watch the task.</p>
+                <p class="figure-caption">
+                    The robot pours 12 beads from the left cup into the right cup. We report two metrics over 25 trials per seed: <strong>Success</strong> is the percentage of trials in which at least one bead lands in the right cup. <strong>Bead score</strong> also accounts for spills: each successful trial earns 12 minus the number of spilled beads, each failure earns zero, and the total is divided by the maximum (12 &times; 25 = 300 points). A score of 100% means every pour succeeded without spilling a single bead.
+                </p>
+            </div>
+            <div class="table-wrap">
+                <table class="result-table">
+                    <thead>
+                        <tr><th>Training rollouts</th><th class="critic">Critic</th><th>Success</th><th>Bead score</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>&ndash;</td><td class="critic">&ndash;</td><td>56.0</td><td>53.7</td></tr>
+                        <tr class="group-start"><td rowspan="2">250</td><td class="critic">Plain</td><td>68.0 <small>&plusmn; 0.0</small></td><td>60.8 <small>&plusmn; 4.5</small></td></tr>
+                        <tr class="row-ours"><td class="critic">FoveaQ</td><td class="best">82.0 <small>&plusmn; 2.0</small></td><td class="best">75.3 <small>&plusmn; 1.0</small></td></tr>
+                        <tr class="group-start"><td rowspan="2">500</td><td class="critic">Plain</td><td>66.0 <small>&plusmn; 2.0</small></td><td>55.8 <small>&plusmn; 1.2</small></td></tr>
+                        <tr class="row-ours"><td class="critic">FoveaQ</td><td class="best">80.0 <small>&plusmn; 0.0</small></td><td class="best">65.3 <small>&plusmn; 0.7</small></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">Mean (%) &plusmn; standard error over two critic-training seeds, 25 trials each. All critics select among $N=6$ candidates; &ndash; denotes the base policy without a critic.</p>
+            <div class="callout">
+                On both real-world tasks, <span class="method-name">FoveaQ</span> improves over plain critics at every rollout budget. With 250 rollouts, <span class="method-name">FoveaQ</span> raises success by 21 percentage points in lid placement and by 14 in bead pouring, where it also improves bead score by 14.5 points.
+            </div>
+
+            <h5 class="title is-6 rw-task-title">Beyond the demonstrations</h5>
+            <div class="rw-clips">
+                <figure class="rw-clip">
+                    <video autoplay muted loop playsinline preload="auto" data-autoplay-visible poster="./static/videos/real/beads_handover.jpg">
+                        <source src="./static/videos/real/beads_handover.mp4" type="video/mp4">
+                    </video>
+                    <figcaption><strong>Handover in an unseen configuration.</strong> The receiving gripper takes the cup from its right side, a configuration absent from the demonstrations.</figcaption>
+                </figure>
+                <figure class="rw-clip">
+                    <video autoplay muted loop playsinline preload="auto" data-autoplay-visible poster="./static/videos/real/beads_repour.jpg">
+                        <source src="./static/videos/real/beads_repour.mp4" type="video/mp4">
+                    </video>
+                    <figcaption><strong>Corrective re-pour.</strong> Beads remain in the source cup after the first pour, so the robot tilts the cup again to empty it.</figcaption>
+                </figure>
+            </div>
+
+            <h3 class="title is-4 question"><span class="qtag">Q3</span>Does FoveaQ improve batch-online RL?</h3>
+            <h2 class="subtitle">
+                Plain-critic and <span class="method-name">FoveaQ</span> runs start from the same pretrained flow-matching policy and 200 rollouts per task. Then each iteration trains the critic, continues supervised policy training on a 25:75 mix of demonstrations and recent rollouts, and collects 200 new critic-guided rollouts.
+            </h2>
+            <div class="figure-block">
+                <p class="ms-hint"><svg class="fq-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3l14 7.5-6 1.6 3.6 6.4-2.6 1.5-3.6-6.4L6 18z"/></svg> Hover over (or tap) a task to watch a successful <span class="method-name">FoveaQ</span> rollout.</p>
+                <div class="ms-plot" id="ms-plot">
+                    <img src="./static/images/batch_online.png" alt="Batch-online RL success per iteration on five ManiSkill tasks">
+                    <button type="button" class="ms-hot" data-task="StackCube" data-round="10" style="left:3.11%;width:20.28%" aria-label="Play StackCube rollout"></button>
+                    <button type="button" class="ms-hot" data-task="PickCube" data-round="9" style="left:24.50%;width:17.67%" aria-label="Play PickCube rollout"></button>
+                    <button type="button" class="ms-hot" data-task="StackPyramid" data-round="9" style="left:43.27%;width:17.62%" aria-label="Play StackPyramid rollout"></button>
+                    <button type="button" class="ms-hot" data-task="PullCubeTool" data-round="10" style="left:62.00%;width:17.67%" aria-label="Play PullCubeTool rollout"></button>
+                    <button type="button" class="ms-hot" data-task="PegInsertionSide" data-round="9" style="left:80.32%;width:19.68%" aria-label="Play PegInsertionSide rollout"></button>
+                    <div class="ms-pop" aria-live="polite">
+                        <video muted loop playsinline preload="none"></video>
+                        <div class="ms-pop-cap"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="callout">
+                After ten iterations, critic-guided success rises from 14.9% (base policy) to 36.6% with plain critics and <strong>56.4%</strong> with <span class="method-name">FoveaQ</span>, which finishes higher on every task (+19.8 points on average).
+            </div>
+
+            <h3 class="title is-4 question"><span class="qtag">Q4</span>How do candidate count and execution length matter?</h3>
+            <div class="table-wrap">
+                <table class="result-table">
+                    <thead>
+                        <tr><th rowspan="2">Critic</th><th colspan="3">Candidates $N$ <small>($E=50$)</small></th><th colspan="3">Execution $E$ <small>($N=6$)</small></th></tr>
+                        <tr><th>3</th><th>6</th><th>12</th><th>10</th><th>25</th><th>50</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>&ndash;</td><td>23.0</td><td>23.0</td><td>23.0</td><td>61.3</td><td>40.3</td><td>23.0</td></tr>
+                        <tr><td>Plain</td><td>25.3</td><td>24.8</td><td>25.0</td><td>59.9</td><td>42.4</td><td>24.8</td></tr>
+                        <tr class="row-ours"><td>FoveaQ</td><td class="best">31.6</td><td class="best">35.1</td><td class="best">36.9</td><td class="best">65.7</td><td class="best">49.6</td><td class="best">35.1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">Success rate (%), averaged over 6 RoboTwin 2.0 tasks and three action representations, with Q-learning. &ndash; denotes the base policy without a critic.</p>
+            <div class="callout">
+                <span class="method-name">FoveaQ</span> improves with more candidates and outperforms plain critics at every setting. At $E=10$, plain critics fall below the base policy (59.9% vs. 61.3%), while <span class="method-name">FoveaQ</span> reaches 65.7%.
+            </div>
+        </div>
+        <hr>
+
+        <!-- Remarks -->
+        <div id="remarks" class="content-section">
+            <h2 class="title is-3 section-title">Remarks</h2>
+            <h2 class="subtitle">
+                Known robot and camera geometry tells the critic where the gripper is expected to move in each camera view, so it can judge the candidate by what lies along its path. The spatial ablation suggests that aligning visual lookups with candidate gripper paths helps the critic rank actions.
+                <br><br>
+                <strong>Limitations.</strong> <span class="method-name">FoveaQ</span> relies on accurate projections and informative camera views. Robustness to calibration errors, deviations between commanded and executed motion, and occlusion remains to be evaluated.
+            </h2>
+        </div>
+        <!-- Citation section (hidden for now)
+        <hr>
+
+        Citation
+        <div id="citation" class="content-section">
+            <h2 class="title is-3 section-title">Citation</h2>
+            <div class="content">
+                <div style="position: relative; max-width: 800px; margin: 0 auto;">
+                    <button class="button is-small is-light" style="position: absolute; top: 10px; right: 10px; z-index: 10;" title="Copy citation"
+                            onclick="navigator.clipboard.writeText(document.getElementById('bibtex-content').innerText); this.innerHTML = '<span class=\'icon\'><i class=\'fas fa-check\' style=\'color: #2e8b57;\'></i></span>'; setTimeout(() => this.innerHTML = '<span class=\'icon\'><i class=\'far fa-copy\'></i></span>', 2000);">
+                        <span class="icon"><i class="far fa-copy"></i></span>
+                    </button>
+                    <pre style="border-radius: 8px; padding: 2rem 1.5rem 1.5rem 1.5rem; background-color: #f5f5f5; overflow-x: auto;"><code id="bibtex-content">@misc{jeon2027foveaq,
+  title={FoveaQ: A Critic That Looks Along Gripper Paths},
+  author={Jeon, Hyeonseong and Lee, Youngwoon},
+  year={2027}
+}</code></pre>
+                </div>
+            </div>
+        </div>
+        -->
+    </div>
+</section>
+
+<footer class="footer" style="background-color: #f5f5f5">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-8">
+                <div class="content">
+                    <p>
+                        This website is based on the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licensed
+                        <a rel="template" href="https://github.com/nerfies/nerfies.github.io">Nerfies website</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
