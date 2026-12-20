@@ -39,12 +39,9 @@
             <div class="card-left{% if pub.thumbnail_video %} card-left--video{% endif %}{% if pub.thumbnail_wide %} card-left--wide{% endif %}{% if pub.thumbnail_top_margin %} card-left--top-spaced{% endif %}">
               <div class="card-thumbnail">
                 {% if pub.thumbnail_video %}
-                  <video class="main-video" {% if pub.thumbnail_video_poster %}poster="{{ pub.thumbnail_video_poster | relative_url }}"{% else %}autoplay{% endif %} loop muted playsinline preload="metadata" aria-label="Animated thumbnail for {{ pub.title }}">
+                  <video class="main-video" {% if pub.thumbnail_video_poster %}poster="{{ pub.thumbnail_video_poster | relative_url }}" controls{% else %}autoplay{% endif %} loop muted playsinline preload="metadata" aria-label="Animated thumbnail for {{ pub.title }}">
                     <source src="/{{ pub.thumbnail_video }}{% if pub.thumbnail_video_version %}?v={{ pub.thumbnail_video_version }}{% endif %}" type="video/mp4">
                   </video>
-                  {% if pub.thumbnail_video_poster %}
-                    <button type="button" class="thumbnail-playback" aria-label="Play {{ pub.title | escape }} thumbnail" data-title="{{ pub.title | escape }}"></button>
-                  {% endif %}
                 {% elsif pub.thumbnail %}
                   <img class="main-img" src="/{{ pub.thumbnail }}" alt="Thumbnail for {{ pub.title }}" loading="lazy">
                   <img class="hover-img" src="/{{ pub.hover_thumbnail }}" alt="Hover Thumbnail for {{ pub.title }}" loading="lazy">
@@ -140,23 +137,6 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.thumbnail-playback').forEach(function (button) {
-      var video = button.previousElementSibling;
-      button.addEventListener('click', function () {
-        if (video.paused) {
-          video.play().catch(function () {});
-        } else {
-          video.pause();
-        }
-      });
-      video.addEventListener('play', function () {
-        button.setAttribute('aria-label', 'Pause ' + button.dataset.title + ' thumbnail');
-      });
-      video.addEventListener('pause', function () {
-        button.setAttribute('aria-label', 'Play ' + button.dataset.title + ' thumbnail');
-      });
-    });
-
     var switcher = document.querySelector('.publication-view-switch');
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.publication-view-button'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('#publications-grid .publication-card'));
