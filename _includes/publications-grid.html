@@ -39,7 +39,7 @@
             <div class="card-left{% if pub.thumbnail_video %} card-left--video{% endif %}{% if pub.thumbnail_wide %} card-left--wide{% endif %}{% if pub.thumbnail_top_margin %} card-left--top-spaced{% endif %}">
               <div class="card-thumbnail">
                 {% if pub.thumbnail_video %}
-                  <video class="main-video" autoplay loop muted playsinline preload="metadata" aria-label="Animated thumbnail for {{ pub.title }}">
+                  <video class="main-video" {% if pub.thumbnail_video_poster %}poster="{{ pub.thumbnail_video_poster | relative_url }}" controls{% else %}autoplay{% endif %} loop muted playsinline preload="metadata" aria-label="Animated thumbnail for {{ pub.title }}">
                     <source src="/{{ pub.thumbnail_video }}{% if pub.thumbnail_video_version %}?v={{ pub.thumbnail_video_version }}{% endif %}" type="video/mp4">
                   </video>
                 {% elsif pub.thumbnail %}
