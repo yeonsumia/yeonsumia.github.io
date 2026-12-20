@@ -819,20 +819,6 @@ table.result-table th.critic {
   color: var(--ink);
 }
 
-/* Small screens: the popup opens below the plot at full width. */
-@media screen and (max-width: 768px) {
-  .ms-pop {
-    position: relative;
-    bottom: auto;
-    left: 0 !important;
-    width: 100%;
-    margin-top: 0.6rem;
-    display: none;
-  }
-  .ms-plot.is-showing .ms-pop {
-    display: block;
-  }
-}
 
 /* Real-robot figures: hover the setup photo for a rollout video. */
 .ms-real {
@@ -885,4 +871,18 @@ table.result-table th.critic {
 }
 @media screen and (max-width: 768px) {
   .rw-clips { grid-template-columns: 1fr; }
+}
+
+/* Small screens: the popup floats just below the figure at full width.
+   It stays absolutely positioned so the figure box (and the percentage-sized
+   hover areas inside it) keeps its size. */
+@media screen and (max-width: 768px) {
+  .ms-pop,
+  .ms-pop-wide {
+    bottom: auto;
+    top: calc(100% + 8px);
+    left: 0 !important;
+    width: 100%;
+    transform: translateY(-6px);
+  }
 }
