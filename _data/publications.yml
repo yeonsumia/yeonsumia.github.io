@@ -6,6 +6,8 @@
   thumbnail_video_version: "20261206-2"
   thumbnail_wide: true
   thumbnail_top_margin: true
+  links:
+    project: https://yeonsumia.github.io/foveaq/
   tags: [offline RL, batch-online RL]
 
 - title: Recursive Value Learning for Long-Horizon Offline Goal-Conditioned RL
