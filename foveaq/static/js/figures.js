@@ -61,7 +61,7 @@
       { at: F_AT + F_LEN + 1.75, label: "Score", copy: "The critic scores each candidate from its projection features p<sub>i</sub> together with the images, robot state, and action.",
         boxes: [[0,637,718,64],[0,701,524,99,.55]],
         overlays: [[A + "figure-2-critic-output-arrows.svg", .55]] },
-      { at: F_AT + F_LEN + 3.5, label: "Select", copy: "The robot executes the first few actions of a<sub>3</sub>, the highest-scoring candidate. Q values are illustrative.",
+      { at: F_AT + F_LEN + 3.5, label: "Select", copy: "The robot executes the highest-scoring candidate a<sub>3</sub>.",
         boxes: [[524,701,194,99]] }
     ],
     end: F_AT + F_LEN + 5.65,
