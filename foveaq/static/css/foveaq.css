@@ -616,6 +616,12 @@ table.result-table tr.group-start td {
 }
 
 /* Explorer: hover-to-focus */
+/* Top-align so the diagram does not shift (and move hotspots under the
+   cursor) when the active step's description expands in the side list. */
+.fq-wide.fq-explorer {
+  align-items: start;
+}
+
 .fq-explorer-art {
   position: relative;
 }

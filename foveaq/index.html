@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="./static/css/bulma.min.css">
     <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="./static/css/index.css">
-    <link rel="stylesheet" href="./static/css/foveaq.css?v=16">
+    <link rel="stylesheet" href="./static/css/foveaq.css?v=17">
     <link rel="icon" type="image/png" sizes="192x192" href="/images/portrait-favicon-v2.png">
 
     <script defer src="./static/js/fontawesome.all.min.js"></script>
@@ -123,9 +123,9 @@
         <div id="overview" class="content-section">
             <h2 class="title is-3 section-title">Overview</h2>
             <h2 class="subtitle overview-summary-box">
-                <strong>Problem.</strong> A pretrained base policy can propose several plausible action chunks, but a standard critic struggles to tell which one will succeed: it must infer which image regions correspond to each candidate from raw numerical action commands.
+                <strong>Problem.</strong> A pretrained base policy can propose several plausible action chunks, but a standard critic struggles to tell which one will succeed: it sees each candidate only as raw numerical action commands and must infer which image regions they correspond to.
                 <br><br>
-                <strong>Idea.</strong> <span class="method-name">FoveaQ</span> uses robot kinematics and camera calibration to project each candidate's gripper path into every camera view, gathers local visual features along that path, and uses them to estimate the candidate's value.
+                <strong>Idea.</strong> <span class="method-name">FoveaQ</span> projects each candidate's gripper path into every camera view using kinematics and calibration, and scores the candidate from visual features gathered along that path.
             </h2>
 
             <div class="stat-row" aria-label="Key results">
