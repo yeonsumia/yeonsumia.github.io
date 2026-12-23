@@ -742,6 +742,10 @@ table.result-table th.critic {
   margin: 0 0.18em 0 0;
 }
 
+.mobile-project-brand .title-icon {
+  margin-right: 0.32em;
+}
+
 /* Method name: bold in running text. The Google Sans webfont only ships a regular weight,
    so use the body font, which has a real bold. */
 /* Bulma's ".subtitle span { font-weight: inherit }" is more specific, so match it. */
